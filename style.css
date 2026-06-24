@@ -1,0 +1,552 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.pagina-inicial{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 60px 20px;
+}
+
+.logotipo{
+   width: 386px;
+   height: auto;
+}
+
+.consulte-clima{
+    color: #989898;
+    font-family: Montserrat;
+    font-size: 25px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -1.25px;
+    text-align: center;
+    padding: 35px 0px 0px 0px;
+}
+
+.pesquisa {
+    padding: 50px 0px 0px 0px;
+    position: relative;
+    display: inline-block;
+}
+
+.input-cidade {
+    font-family: Montserrat;
+    font-size: 30px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: -1.2px;
+    padding: 30px 80px 30px 60px;
+    border-radius: 55px;
+    border: 2px solid #E2E2E2;
+    outline: none;
+    width: 700px;
+    color: #989898;
+}
+
+.input-cidade::placeholder {
+    color: #C2C2C2;
+}
+
+
+.btn-buscar {
+    width: 33px;
+    height: 33px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    top: 65%;
+    left: 93%;
+    transform: translate(-50%, -50%);
+}
+
+.btn-buscar img {
+    width: 33px;
+    height: 33px;
+}
+
+.resultados {
+    width: 744px;
+    margin-top: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.resultado-item {
+    display: grid;
+    grid-template-columns: 1fr 170px 40px 110px;
+    align-items: center;
+    padding: 18px 30px;
+    border-bottom: 1px solid #E2E2E2;
+    cursor: pointer;
+    background: #fff;
+}
+
+.resultado-item:hover {
+    background: #f9f9f9;
+}
+
+.resultado-cidade {
+    font-family: Montserrat;
+    font-weight: 700;
+    color: #555;
+}
+
+.resultado-temp {
+    font-family: Montserrat;
+    color: #989898;
+    font-size: 14px;
+    text-align: center;
+}
+
+.resultado-icone {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.resultado-atual {
+    font-family: Montserrat;
+    font-weight: 600;
+    color: #555;
+}
+
+.detalhe-cidade {
+    display: none;
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: #f0f0f0;
+    border-radius: 30px;
+    padding: 45px;
+    width: 630px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.detalhe-cidade.visivel {
+    display: block;
+}
+
+.btn-fechar {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.detalhe-nome {
+    font-family: Montserrat;
+    font-weight: 700;
+    font-size: 40px;
+    color: #555;
+    text-align: center;
+}
+
+.detalhe-atual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0 5px;
+}
+
+.detalhe-icone {
+    width: 70px;
+}
+
+.detalhe-temp {
+    font-family: Montserrat;
+    font-size: 80px;
+    font-weight: 700;
+    color: #555;
+}
+
+.detalhe-condicao {
+    font-family: Montserrat;
+    color: #989898;
+    font-size: 18px;
+}
+
+.detalhe-minmax {
+    font-family: Montserrat;
+    color: #989898;
+    font-size: 25px;
+    text-align: center;
+}
+
+.detalhe-dias {
+    display: flex;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.dia-card {
+    flex: 1;
+    background: #e4e4e4;
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.dia-nome {
+    font-family: Montserrat;
+    font-weight: 700;
+    font-size: 15px;
+    color: #555;
+}
+
+.dia-temp {
+    font-family: Montserrat;
+    font-size: 17px;
+    color: #989898;
+    text-align: center;
+}
+
+.dia-card img {
+    width: 42px;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(3px);
+    z-index: 10;
+}
+
+.overlay.ativo {
+    display: block;
+}
+
+.detalhe-cidade {
+    z-index: 11;
+}
+
+/* ── DESKTOP (≥ 769px) ── */
+@media (min-width: 769px) {
+    .logotipo {
+        width: 560px;
+    }
+
+    .consulte-clima {
+        font-size: 34px;
+        letter-spacing: -1.5px;
+        padding: 45px 0 0;
+    }
+
+    .pesquisa {
+        padding-top: 60px;
+    }
+
+    .input-cidade {
+        font-size: 36px;
+        padding: 36px 100px 36px 70px;
+        border-radius: 70px;
+        width: 960px;
+    }
+
+    .btn-buscar {
+        width: 46px;
+        height: 46px;
+    }
+
+    .btn-buscar img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .resultados {
+        width: 1000px;
+        margin-top: 24px;
+        border-radius: 24px;
+    }
+
+    .resultado-item {
+        grid-template-columns: 1fr 240px 64px 170px;
+        padding: 36px 50px;
+    }
+
+    .resultado-cidade {
+        font-size: 24px;
+    }
+
+    .resultado-temp {
+        font-size: 24px;
+    }
+
+    .resultado-icone {
+        width: 52px;
+        height: 52px;
+    }
+
+    .resultado-atual {
+        font-size: 24px;
+    }
+
+    .detalhe-cidade {
+        border-radius: 36px;
+        padding: 60px;
+        width: 860px;
+    }
+
+    .detalhe-nome {
+        font-size: 54px;
+    }
+
+    .detalhe-atual {
+        gap: 14px;
+        margin: 28px 0 8px;
+    }
+
+    .detalhe-icone {
+        width: 100px;
+    }
+
+    .detalhe-temp {
+        font-size: 110px;
+    }
+
+    .detalhe-condicao {
+        font-size: 26px;
+    }
+
+    .detalhe-minmax {
+        font-size: 34px;
+    }
+
+    .detalhe-dias {
+        gap: 18px;
+        margin-top: 32px;
+    }
+
+    .dia-card {
+        border-radius: 22px;
+        padding: 24px;
+        gap: 10px;
+    }
+
+    .dia-nome {
+        font-size: 20px;
+    }
+
+    .dia-temp {
+        font-size: 22px;
+    }
+
+    .dia-card img {
+        width: 58px;
+    }
+}
+
+/* ── TABLET (≤ 768px) ── */
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start;
+    }
+
+    .pagina-inicial {
+        padding: 60px 30px;
+    }
+
+    .logotipo {
+        width: 260px;
+        height: auto;
+    }
+
+    .consulte-clima {
+        font-size: 18px;
+    }
+
+    .pesquisa {
+        width: 100%;
+        padding-top: 35px;
+    }
+
+    .input-cidade {
+        width: 100%;
+        font-size: 22px;
+        padding: 22px 70px 22px 30px;
+    }
+
+    .btn-buscar {
+        left: 96%;
+    }
+
+    .resultados {
+        width: 100%;
+    }
+
+    .resultado-item {
+        grid-template-columns: 1fr 130px 35px 90px;
+        padding: 15px 20px;
+    }
+
+    .detalhe-cidade {
+        width: 88vw;
+        padding: 35px;
+    }
+
+    .detalhe-nome {
+        font-size: 28px;
+    }
+
+    .detalhe-temp {
+        font-size: 65px;
+    }
+
+    .detalhe-icone {
+        width: 55px;
+    }
+
+    .detalhe-minmax {
+        font-size: 18px;
+    }
+
+    .dia-temp {
+        font-size: 13px;
+    }
+}
+
+/* ── CELULAR (≤ 480px) ── */
+@media (max-width: 480px) {
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .pagina-inicial {
+        min-height: 100svh;
+        justify-content: center;
+        padding: 50px 24px 40px;
+    }
+
+    .logotipo {
+        width: 190px;
+        height: auto;
+    }
+
+    .consulte-clima {
+        font-size: 15px;
+        letter-spacing: -0.5px;
+        padding: 24px 0 0;
+    }
+
+    .pesquisa {
+        width: 100%;
+        padding-top: 24px;
+    }
+
+    .input-cidade {
+        width: 100%;
+        font-size: 18px;
+        padding: 18px 56px 18px 22px;
+    }
+
+    .btn-buscar {
+        left: auto;
+        right: 22px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 1px;
+    }
+
+    .btn-buscar img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .resultados {
+        width: 100%;
+        margin-top: 14px;
+    }
+
+    .resultado-item {
+        grid-template-columns: 1fr 36px 84px;
+        padding: 14px 18px;
+    }
+
+    .resultado-temp {
+        display: none;
+    }
+
+    .resultado-cidade {
+        font-size: 13px;
+    }
+
+    .resultado-atual {
+        font-size: 13px;
+        text-align: right;
+    }
+
+    .detalhe-cidade {
+        width: 92vw;
+        padding: 28px 22px;
+        border-radius: 22px;
+    }
+
+    .detalhe-nome {
+        font-size: 22px;
+    }
+
+    .detalhe-temp {
+        font-size: 52px;
+    }
+
+    .detalhe-icone {
+        width: 44px;
+    }
+
+    .detalhe-condicao {
+        font-size: 14px;
+    }
+
+    .detalhe-minmax {
+        font-size: 14px;
+    }
+
+    .detalhe-dias {
+        gap: 8px;
+        margin-top: 18px;
+    }
+
+    .dia-card {
+        padding: 12px 8px;
+        border-radius: 14px;
+        gap: 6px;
+    }
+
+    .dia-card img {
+        width: 30px;
+    }
+
+    .dia-nome {
+        font-size: 12px;
+    }
+
+    .dia-temp {
+        font-size: 11px;
+    }
+}

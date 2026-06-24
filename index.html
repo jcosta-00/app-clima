@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLIMA-APP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section class="pagina-inicial">
+        <img class="logotipo" src="/IMG/LOGOTIPO CILMAAPP.svg" alt="Logo tipo Clima-APP">
+        <h1 class="consulte-clima">Consulte sua cidade e fique por dentro das condições climáticas:</h1>
+        <form class="pesquisa">
+            <input type="text" class="input-cidade" placeholder="Pesquisar cidade" required>
+            <button type="submit" class="btn-buscar">
+                <img src="/IMG/LUPA DE PESQUISA.svg" alt="lupa de buscar">
+            </button>
+        </form>
+        <div class="resultados"></div>
+        <div class="detalhe-cidade"></div>
+    </section>
+    <div class="overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
